@@ -29,7 +29,6 @@ CONFIG_PACKAGE_luci-app-aria2=y
 CONFIG_PACKAGE_luci-app-vantage-tailscale=y
 # docker podman 暂时注释
 # CONFIG_PACKAGE_luci-app-netspeedtest=y
-CONFIG_PACKAGE_netspeedtest=n
 CONFIG_PACKAGE_luci-app-dockerman=y
 
 # OpenwrtSoho
