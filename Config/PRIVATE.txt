@@ -40,3 +40,6 @@ CONFIG_PACKAGE_luci-app-usteer=y
 
 # 网络控制
 CONFIG_PACKAGE_luci-app-eqosplus=y
+
+# 网速测试
+CONFIG_luci-app-netspeedtest=y
