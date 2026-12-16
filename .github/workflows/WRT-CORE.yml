@@ -37,6 +37,13 @@ on:
       WRT_PACKAGE:
         required: false
         type: string
+      WRT_CONFIG_FILES:
+        required: false
+        default: GENERAL,PRIVATE
+        type: string
+      WRT_CONFIG_EXCLUDES:
+        required: false
+        type: string
       WRT_TEST:
         required: false
         default: false
@@ -55,6 +62,8 @@ env:
   WRT_BRANCH: ${{inputs.WRT_BRANCH}}
   WRT_SOURCE: ${{inputs.WRT_SOURCE}}
   WRT_PACKAGE: ${{inputs.WRT_PACKAGE}}
+  WRT_CONFIG_FILES: ${{inputs.WRT_CONFIG_FILES}}
+  WRT_CONFIG_EXCLUDES: ${{inputs.WRT_CONFIG_EXCLUDES}}
   WRT_TEST: ${{inputs.WRT_TEST}}
 
 jobs:
@@ -184,8 +193,24 @@ jobs:
           if [[ "${WRT_CONFIG,,}" == *"test"* ]]; then
             cat $GITHUB_WORKSPACE/Config/$WRT_CONFIG.txt >> .config
           else
-            cat $GITHUB_WORKSPACE/Config/$WRT_CONFIG.txt $GITHUB_WORKSPACE/Config/GENERAL.txt >> .config
+            cat "$GITHUB_WORKSPACE/Config/$WRT_CONFIG.txt" >> .config
           fi
+
+          CONFIG_FILES="${WRT_CONFIG_FILES//,/ }"
+          CONFIG_EXCLUDES=" ${WRT_CONFIG_EXCLUDES//,/ } "
+          for CONFIG_NAME in $CONFIG_FILES; do
+            [[ " $CONFIG_EXCLUDES " == *" $CONFIG_NAME "* ]] && continue
+            if [[ ! "$CONFIG_NAME" =~ ^[A-Za-z0-9_-]+$ ]]; then
+              echo "Invalid config name: $CONFIG_NAME" >&2
+              exit 1
+            fi
+            CONFIG_PATH="$GITHUB_WORKSPACE/Config/$CONFIG_NAME.txt"
+            if [[ ! -f "$CONFIG_PATH" ]]; then
+              echo "Config file not found: $CONFIG_PATH" >&2
+              exit 1
+            fi
+            cat "$CONFIG_PATH" >> .config
+          done
 
           $GITHUB_WORKSPACE/Scripts/Settings.sh
           $GITHUB_WORKSPACE/.github/scripts/prepare-build-host.sh
