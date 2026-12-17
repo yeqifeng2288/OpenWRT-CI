@@ -27,6 +27,7 @@ CONFIG_PACKAGE_telnet-bsd=y
 CONFIG_PACKAGE_tailscale=y
 CONFIG_PACKAGE_luci-app-aria2=y
 CONFIG_PACKAGE_luci-app-vantage-tailscale=y
+CONFIG_PACKAGE_luci-app-vantage-traffic=y
 # docker podman 暂时注释
 CONFIG_PACKAGE_luci-app-dockerman=y
 
