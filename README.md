@@ -1,6 +1,12 @@
 # 升级命令
 curl -sSL https://raw.githubusercontent.com/yeqifeng2288/OpenWRT-CI/main/upgrade.sh | sh
 
+IPQ60XX-WIFI-YES-25-LITE 固件升级命令（京东云 RE-SS-01）
+
+```sh
+curl -sSL https://raw.githubusercontent.com/yeqifeng2288/OpenWRT-CI/main/upgrade-lite.sh | sh
+```
+
 # OpenWRT-CI
 云编译OpenWRT固件
 
