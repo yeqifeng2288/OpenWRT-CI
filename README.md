@@ -10,6 +10,12 @@ IPQ60XX-WIFI-YES-25-LITE 固件升级命令（京东云 RE-SS-01）
 curl -sSL https://raw.githubusercontent.com/yeqifeng2288/OpenWRT-CI/main/upgrade-lite.sh | sh
 ```
 
+IPQ60XX 低内存设备升级命令
+
+```sh
+curl -fsSL https://raw.githubusercontent.com/yeqifeng2288/OpenWRT-CI/main/upgrade-proxy-lowmem.sh -o /tmp/upgrade-proxy-lowmem.sh && sh /tmp/upgrade-proxy-lowmem.sh --flash
+```
+
 # OpenWRT-CI
 
 云编译OpenWRT固件
