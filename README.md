@@ -10,29 +10,11 @@ IPQ60XX-WIFI-YES-25-LITE 固件升级命令（京东云 RE-SS-01）
 curl -sSL https://raw.githubusercontent.com/yeqifeng2288/OpenWRT-CI/main/upgrade-lite.sh | sh
 ```
 
-## IPQ60XX 低内存设备升级
-
-适用于 `qualcommax/ipq60xx`，且 `/dev/mmcblk0p27` 已以读写方式挂载到 `/mnt/mmcblk0p27` 的设备。脚本按机型和内存选择最新正式固件，通常低于 1 GiB 使用 LITE，达到 1 GiB 使用普通版。
-
-先下载脚本到路由器。
+IPQ60XX 低内存设备升级命令
 
 ```sh
-curl -fL -o /tmp/upgrade-proxy-lowmem.sh https://raw.githubusercontent.com/yeqifeng2288/OpenWRT-CI/main/upgrade-proxy-lowmem.sh
+curl -fsSL https://raw.githubusercontent.com/yeqifeng2288/OpenWRT-CI/main/upgrade-proxy-lowmem.sh -o /tmp/upgrade-proxy-lowmem.sh && sh /tmp/upgrade-proxy-lowmem.sh --flash
 ```
-
-下载固件并检查兼容性。
-
-```sh
-sh /tmp/upgrade-proxy-lowmem.sh --check
-```
-
-确认要刷写时执行。
-
-```sh
-sh /tmp/upgrade-proxy-lowmem.sh --flash
-```
-
-启动脚本后按 `1` 或直接回车选择直连，按 `2` 使用 SOCKS5。使用代理前，请在 PassWall 开启监听 `127.0.0.1:1070` 的 SOCKS 服务。也可在运行命令末尾加 `--direct` 或 `--proxy` 跳过选择。
 
 # OpenWRT-CI
 
